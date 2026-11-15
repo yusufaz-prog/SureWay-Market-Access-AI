@@ -117,7 +117,74 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 @media(max-width:700px){header{align-items:center}header img{width:68px;height:68px}.scope-hero{margin:16px 12px 0;padding:24px 17px;border-radius:20px}.scope-track{grid-template-columns:repeat(2,minmax(0,1fr))}.scope-stage{min-height:100px}main{padding:18px 12px 40px}.card{padding:18px}nav button{min-width:104px;padding:15px 12px;font-size:14px}}
 
-  </style>
+
+/* SUREWAY-MOBILE-POLISH-V1 */
+
+/* Smooth horizontal ecosystem navigation */
+.network-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 4px 2px 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+}
+
+.network-chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  touch-action: pan-x;
+}
+
+/* Premium postcode action button */
+#checkCargoPostcodeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 10px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #19d6a0, #16a8dc);
+  color: #06243b;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(25, 214, 160, .16);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#checkCargoPostcodeBtn:focus-visible {
+  outline: 3px solid rgba(82, 215, 245, .8);
+  outline-offset: 3px;
+}
+
+#checkCargoPostcodeBtn:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+@media (max-width: 700px) {
+  .network-strip {
+    margin-left: -2px;
+    margin-right: -2px;
+  }
+
+  .network-chip {
+    font-size: 13px;
+    padding: 11px 15px;
+  }
+}
+
+</style>
 </head>
 <body>
 <header>
