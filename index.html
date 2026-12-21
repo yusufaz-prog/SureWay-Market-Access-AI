@@ -291,12 +291,12 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
       <div class="full"><h3>Pickup Location</h3><div class="grid">
         <div><label for="originState">Pickup State / FCT *</label><select id="originState" required><option value="">Loading Nigerian states…</option></select></div>
         <div><label for="originLga">Pickup LGA / Area Council *</label><select id="originLga" disabled required><option value="">Select state first</option></select></div>
-        <div><label for="originTown">Pickup Town / Community *</label><select id="originTown" disabled required><option value="">Select LGA first</option></select></div>
+        <div><label for="originTown">Pickup Town / Community *</label><input id="originTown" type="text" placeholder="Enter pickup town / community" required autocomplete="address-level3" /></div>
       </div></div>
       <div class="full"><h3>Destination Location</h3><div class="grid">
         <div><label for="destinationState">Destination State / FCT *</label><select id="destinationState" required><option value="">Loading Nigerian states…</option></select></div>
         <div><label for="destinationLga">Destination LGA / Area Council *</label><select id="destinationLga" disabled required><option value="">Select state first</option></select></div>
-        <div><label for="destinationTown">Destination Town / Community *</label><select id="destinationTown" disabled required><option value="">Select LGA first</option></select></div>
+        <div><label for="destinationTown">Destination Town / Community *</label><input id="destinationTown" type="text" placeholder="Enter destination town / community" required autocomplete="address-level3" /></div>
       </div></div>
       <div><label>Pickup Origin *</label><input id="origin" readonly placeholder="Selected pickup location will appear here" /></div>
       <div><label>Destination *</label><input id="destination" readonly placeholder="Selected destination will appear here" /></div>
@@ -611,7 +611,8 @@ function mountSharedLocationPicker(config){
   host.innerHTML=`
     <div><label for="${config.prefix}State">State / FCT${config.required?" *":""}</label><select id="${config.prefix}State"><option value="">Loading Nigerian states…</option></select></div>
     <div><label for="${config.prefix}Lga">LGA / Area Council${config.required?" *":""}</label><select id="${config.prefix}Lga" disabled><option value="">Select state first</option></select></div>
-    <div class="full"><label for="${config.prefix}Town">Town / Community${config.required?" *":""}</label><select id="${config.prefix}Town" disabled><option value="">Select LGA first</option></select></div>`;
+    <div class="full"><label for="${config.prefix}Town">Town / Community${config.required?" *":""}</label><input id="${config.prefix}Town" type="text" placeholder="Enter town / community (e.g. New-Bussa)" autocomplete="address-level3" /></div>
+    <input id="${config.output}" type="hidden" />`;
 }
 async function loadGeoStates(prefix){
   const body=await getLocationJson("/api/locations/states");
@@ -620,26 +621,15 @@ async function loadGeoStates(prefix){
   if(!count) throw new Error("The states endpoint returned no state records.");
 }
 async function loadGeoLgas(prefix){
-  const stateName=value(prefix+"State"), lgaSelect=$(prefix+"Lga"), townSelect=$(prefix+"Town");
-  lgaSelect.disabled=true; townSelect.disabled=true;
+  const stateName=value(prefix+"State"), lgaSelect=$(prefix+"Lga"), townInput=$(prefix+"Town");
+  lgaSelect.disabled=true;
   lgaSelect.innerHTML='<option value="">Loading LGAs…</option>';
-  townSelect.innerHTML='<option value="">Select LGA first</option>';
+  townInput.value="";
   if(!stateName){lgaSelect.innerHTML='<option value="">Select state first</option>';syncGeoLocationText(prefix);return;}
   const body=await getLocationJson(`/api/locations/lgas?state=${encodeURIComponent(stateName)}`);
   const items=locationItems(body,["lgas","results","locations"]);
   const count=setLocationOptions(lgaSelect,items,"Select LGA / Area Council",["lga","name","lgaName","lga_name","displayName","label"]);
   if(!count) throw new Error(`No LGA records were returned for ${stateName}.`);
-  syncGeoLocationText(prefix);
-}
-async function loadGeoTowns(prefix){
-  const stateName=value(prefix+"State"), lga=value(prefix+"Lga"), townSelect=$(prefix+"Town");
-  townSelect.disabled=true; townSelect.innerHTML='<option value="">Loading towns / communities…</option>';
-  if(!stateName||!lga){townSelect.innerHTML='<option value="">Select LGA first</option>';syncGeoLocationText(prefix);return;}
-  const query=new URLSearchParams({state:stateName,lga});
-  const body=await getLocationJson(`/api/locations/lga?${query.toString()}`);
-  const items=locationItems(body,["towns","communities","settlements","locations","results"]);
-  const count=setLocationOptions(townSelect,items,"Select Town / Community",["town","community","name","townName","communityName","displayName","label"]);
-  if(!count) throw new Error(`No town/community records were returned for ${lga}, ${stateName}.`);
   syncGeoLocationText(prefix);
 }
 function syncGeoLocationText(prefix){
@@ -668,11 +658,11 @@ async function initSharedLocationPickers(){
       try{await loadGeoLgas(prefix);}
       catch(error){showMessage(config.prefix==="sme"||config.prefix==="supplier"?"smeMessage":config.prefix==="partner"?"partnerMessage":config.prefix==="fuel"?"fuelMessage":config.prefix.startsWith("truck")?"truckMessage":"driverMessage",error.message,"warning");}
     });
-    $(prefix+"Lga").addEventListener("change",async()=>{
-      try{await loadGeoTowns(prefix);}
-      catch(error){showMessage(config.prefix==="sme"||config.prefix==="supplier"?"smeMessage":config.prefix==="partner"?"partnerMessage":config.prefix==="fuel"?"fuelMessage":config.prefix.startsWith("truck")?"truckMessage":"driverMessage",error.message,"warning");}
+    $(prefix+"Lga").addEventListener("change",()=>{
+      $(prefix+"Town").value="";
+      syncGeoLocationText(prefix);
     });
-    $(prefix+"Town").addEventListener("change",()=>syncGeoLocationText(prefix));
+    $(prefix+"Town").addEventListener("input",()=>syncGeoLocationText(prefix));
     try{await loadGeoStates(prefix);}
     catch(error){$(prefix+"State").innerHTML='<option value="">Location list unavailable</option>';}
   }
@@ -727,26 +717,15 @@ async function loadCargoStates(){
   });
 }
 async function loadCargoLgas(prefix){
-  const stateName=value(prefix+"State"), lgaSelect=$(prefix+"Lga"), townSelect=$(prefix+"Town");
-  lgaSelect.disabled=true; townSelect.disabled=true;
+  const stateName=value(prefix+"State"), lgaSelect=$(prefix+"Lga"), townInput=$(prefix+"Town");
+  lgaSelect.disabled=true;
   lgaSelect.innerHTML='<option value="">Loading LGAs…</option>';
-  townSelect.innerHTML='<option value="">Select LGA first</option>';
+  townInput.value="";
   if(!stateName){lgaSelect.innerHTML='<option value="">Select state first</option>';updateCargoLocationText(prefix);return;}
   const body=await getLocationJson(`/api/locations/lgas?state=${encodeURIComponent(stateName)}`);
   const items=locationItems(body,["lgas","results","locations"]);
   const count=setLocationOptions(lgaSelect,items,"Select LGA / Area Council",["lga","name","lgaName","lga_name","displayName","label"]);
   if(!count) throw new Error(`No LGA records were returned for ${stateName}.`);
-  updateCargoLocationText(prefix);
-}
-async function loadCargoTowns(prefix){
-  const stateName=value(prefix+"State"), lga=value(prefix+"Lga"), townSelect=$(prefix+"Town");
-  townSelect.disabled=true; townSelect.innerHTML='<option value="">Loading towns / communities…</option>';
-  if(!stateName||!lga){townSelect.innerHTML='<option value="">Select LGA first</option>';updateCargoLocationText(prefix);return;}
-  const query=new URLSearchParams({state:stateName,lga});
-  const body=await getLocationJson(`/api/locations/lga?${query.toString()}`);
-  const items=locationItems(body,["towns","communities","settlements","locations","results"]);
-  const count=setLocationOptions(townSelect,items,"Select Town / Community",["town","community","name","townName","communityName","displayName","label"]);
-  if(!count) throw new Error(`The location service returned no town/community list for ${lga}, ${stateName}.`);
   updateCargoLocationText(prefix);
 }
 function updateCargoLocationText(prefix){
@@ -769,11 +748,11 @@ async function initCargoLocations(){
       try{await loadCargoLgas(prefix);}
       catch(error){showMessage("cargoMessage",error.message,"warning");}
     });
-    $(prefix+"Lga").addEventListener("change",async()=>{
-      try{await loadCargoTowns(prefix);}
-      catch(error){showMessage("cargoMessage",error.message,"warning");}
+    $(prefix+"Lga").addEventListener("change",()=>{
+      $(prefix+"Town").value="";
+      updateCargoLocationText(prefix);
     });
-    $(prefix+"Town").addEventListener("change",()=>updateCargoLocationText(prefix));
+    $(prefix+"Town").addEventListener("input",()=>updateCargoLocationText(prefix));
   });
   try{await loadCargoStates();}
   catch(error){
