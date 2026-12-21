@@ -117,74 +117,9 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 @media(max-width:700px){header{align-items:center}header img{width:68px;height:68px}.scope-hero{margin:16px 12px 0;padding:24px 17px;border-radius:20px}.scope-track{grid-template-columns:repeat(2,minmax(0,1fr))}.scope-stage{min-height:100px}main{padding:18px 12px 40px}.card{padding:18px}nav button{min-width:104px;padding:15px 12px;font-size:14px}}
 
-
-/* SUREWAY-MOBILE-POLISH-V1 */
-
-/* Smooth horizontal ecosystem navigation */
-.network-strip {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 10px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  max-width: 100%;
-  padding: 4px 2px 12px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scroll-snap-type: x proximity;
-}
-
-.network-chip {
-  flex: 0 0 auto;
-  min-height: 44px;
-  white-space: nowrap;
-  scroll-snap-align: start;
-  touch-action: pan-x;
-}
-
-/* Premium postcode action button */
-#checkCargoPostcodeBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  margin-top: 10px;
-  padding: 12px 22px;
-  border: 0;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #19d6a0, #16a8dc);
-  color: #06243b;
-  font: inherit;
-  font-weight: 750;
-  cursor: pointer;
-  box-shadow: 0 8px 22px rgba(25, 214, 160, .16);
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-#checkCargoPostcodeBtn:focus-visible {
-  outline: 3px solid rgba(82, 215, 245, .8);
-  outline-offset: 3px;
-}
-
-#checkCargoPostcodeBtn:disabled {
-  opacity: .65;
-  cursor: wait;
-}
-
-@media (max-width: 700px) {
-  .network-strip {
-    margin-left: -2px;
-    margin-right: -2px;
-  }
-
-  .network-chip {
-    font-size: 13px;
-    padding: 11px 15px;
-  }
-}
-
-</style>
+    .location-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 10px}
+    @media(max-width:700px){.location-picker{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
 <header>
@@ -237,7 +172,7 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
       </select></div>
       <div><label>Full Name / Company Name *</label><input id="name" /></div>
       <div><label>Phone Number *</label><input id="phone" type="tel" placeholder="+234..." /></div>
-      <div><label>Location *</label><input id="location" placeholder="New-Bussa, Niger State" /></div>
+      <div class="full"><label>Location *</label><div id="partnerLocationPicker" class="grid location-picker"></div><input id="location" readonly placeholder="Select State, LGA and Town / Community" /></div>
       <div class="full"><button class="primary" id="savePartnerBtn">Save Partner</button></div>
     </div>
     <div id="partnerMessage" class="message"></div>
@@ -265,8 +200,8 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
         <option value="">Select fuel type</option><option>Diesel</option><option>CNG</option><option>LNG</option>
         <option>Petrol</option><option>Electric</option><option>Hybrid</option>
       </select></div>
-      <div><label>Current Truck Location *</label><input id="truckLocation" /></div>
-      <div><label>Permanent Base Location</label><input id="truckBaseLocation" /></div>
+      <div><label>Current Truck Location *</label><div id="truckLocationPicker" class="grid location-picker"></div><input id="truckLocation" readonly placeholder="Select current State, LGA and Town / Community" /></div>
+      <div><label>Permanent Base Location</label><div id="truckBaseLocationPicker" class="grid location-picker"></div><input id="truckBaseLocation" readonly placeholder="Optional: select base location" /></div>
       <div><label>Preferred Routes *</label><input id="truckRoutes" placeholder="Lagos-Abuja, Lagos-Kano" /></div>
       <div><label>Availability Status *</label><select id="truckAvailability">
         <option value="">Select availability</option><option>Available Now</option><option>Available Within 24 Hours</option>
@@ -318,7 +253,7 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
       <div><label>Upload Driver's Licence (JPG, PNG, WEBP or PDF, max 2 MB)</label><input id="licenseUpload" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" /></div>
       <div><label>Years of Experience</label><input id="experience" type="number" min="0" /></div>
       <div><label>Vehicle Category Allowed</label><input id="vehicleClass" placeholder="Class E" /></div>
-      <div><label>Current Location *</label><input id="driverLocation" /></div>
+      <div class="full"><label>Current Location *</label><div id="driverLocationPicker" class="grid location-picker"></div><input id="driverLocation" readonly placeholder="Select State, LGA and Town / Community" /></div>
       <div class="full"><label>Preferred Routes</label><input id="driverRoute" /></div>
       <div class="full"><button class="primary" id="registerDriverBtn">Complete Driver Registration</button></div>
     </div>
@@ -333,8 +268,9 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
       <div><label>Product Needed *</label><input id="product" placeholder="Dangote cement, flour, fertilizer" /></div>
       <div><label>Quantity *</label><input id="quantity" type="number" min="1" /></div>
       <div><label>Unit</label><select id="unit"><option>Bags</option><option>Cartons</option><option>Tonnes</option><option>Units</option><option>Litres</option><option>Kilograms</option></select></div>
-      <div><label>Buyer Location *</label><input id="smeLocation" /></div>
+      <div class="full"><label>Buyer Location *</label><div id="smeLocationPicker" class="grid location-picker"></div><input id="smeLocation" readonly placeholder="Select buyer State, LGA and Town / Community" /></div>
       <div><label>Preferred Supplier / Manufacturer</label><input id="supplier" /></div>
+      <div class="full"><label>Supplier / Manufacturer Location (optional)</label><div id="supplierLocationPicker" class="grid location-picker"></div><input id="supplierLocation" readonly placeholder="Optional: select supplier location" /></div>
       <div><label>Transport Required?</label><select id="needTransport"><option value="yes">Yes</option><option value="no">No</option></select></div>
       <div><label>Preferred Delivery Date</label><input id="deliveryDate" type="date" /></div>
       <div><label>Special Requirement</label><input id="buyerNote" /></div>
@@ -352,8 +288,18 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
       <div><label>Cargo / Product Type *</label><input id="cargoProduct" /></div>
       <div><label>Quantity</label><input id="cargoQuantity" type="number" min="1" /></div>
       <div><label>Weight / Tonnage *</label><input id="tonnage" type="number" min="0.1" step="0.1" /></div>
-      <div><label>Pickup Origin *</label><input id="origin" /></div>
-      <div><label>Destination *</label><input id="destination" /></div>
+      <div class="full"><h3>Pickup Location</h3><div class="grid">
+        <div><label for="originState">Pickup State / FCT *</label><select id="originState" required><option value="">Loading Nigerian states…</option></select></div>
+        <div><label for="originLga">Pickup LGA / Area Council *</label><select id="originLga" disabled required><option value="">Select state first</option></select></div>
+        <div><label for="originTown">Pickup Town / Community *</label><select id="originTown" disabled required><option value="">Select LGA first</option></select></div>
+      </div></div>
+      <div class="full"><h3>Destination Location</h3><div class="grid">
+        <div><label for="destinationState">Destination State / FCT *</label><select id="destinationState" required><option value="">Loading Nigerian states…</option></select></div>
+        <div><label for="destinationLga">Destination LGA / Area Council *</label><select id="destinationLga" disabled required><option value="">Select state first</option></select></div>
+        <div><label for="destinationTown">Destination Town / Community *</label><select id="destinationTown" disabled required><option value="">Select LGA first</option></select></div>
+      </div></div>
+      <div><label>Pickup Origin *</label><input id="origin" readonly placeholder="Selected pickup location will appear here" /></div>
+      <div><label>Destination *</label><input id="destination" readonly placeholder="Selected destination will appear here" /></div>
     <div class="full">
       <label for="cargoPostcode">Destination Postcode</label>
       <input id="cargoPostcode" placeholder="Enter destination postcode" />
@@ -378,6 +324,7 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
       <div><label>Fuel Type</label><select id="fuelType"><option>Diesel</option><option>Petrol</option><option>CNG</option></select></div>
       <div><label>Quantity Required</label><input id="fuelLitres" type="number" min="1" /></div>
       <div><label>Preferred Station</label><select id="fuelStation"><option>AA Rano</option><option>Oando</option><option>TotalEnergies</option><option>NNPC Retail</option><option>Bovas</option><option>Shafa</option></select></div>
+      <div class="full"><label>Refuelling Location *</label><div id="fuelLocationPicker" class="grid location-picker"></div><input id="fuelLocation" readonly placeholder="Select State, LGA and Town / Community" /></div>
       <div><label>Vehicle Plate Number</label><input id="vehiclePlate" /></div>
       <div class="full"><button class="primary" id="bookFuelBtn">Book Fuel</button></div>
     </div>
@@ -525,10 +472,12 @@ document.querySelectorAll("[data-ecosystem-tab]").forEach(chip=>{
 
 async function savePartner(){
   const category=value("category"), name=value("name"), phone=value("phone"), location=value("location");
+  let locationGeo;
+  try{locationGeo=await resolveGeoLocation("partner");}catch(error){showMessage("partnerMessage",error.message,"warning");return;}
   if(!name||!phone||!location){ showMessage("partnerMessage","Please enter the partner name, phone number and location.","warning"); return; }
   $("savePartnerBtn").disabled=true;
   showMessage("partnerMessage","Submitting registration to SureWay cloud...","success");
-  const payload={fullName:name,phone,location,userType:category,businessName:name,productInterest:category};
+  const payload={fullName:name,phone,location,locationGeo,aggregationKey:locationGeo.aggregationKey,userType:category,businessName:name,productInterest:category};
   let cloudSaved=false;
   try{
     await postApi("/api/register",payload);
@@ -558,7 +507,9 @@ async function registerTruck(){
     capacityTonnes:numberValue("capacity"),
     fuelType:value("truckFuelType"),
     currentLocation:value("truckLocation"),
+    currentLocationGeo:null,
     baseLocation:value("truckBaseLocation"),
+    baseLocationGeo:null,
     preferredRoutes:value("truckRoutes"),
     cargoTypes:selectedCargoTypes(),
     availabilityStatus:value("truckAvailability"),
@@ -574,6 +525,8 @@ async function registerTruck(){
     specialNotes:value("truckSpecialNotes"),
     verificationConsent:$("truckVerificationConsent").checked
   };
+  try{payload.currentLocationGeo=await resolveGeoLocation("truck");payload.baseLocationGeo=await resolveGeoLocation("truckBase");}
+  catch(error){showMessage("truckMessage",error.message,"warning");return;}
   if(!payload.ownerType||!payload.ownerName||!payload.ownerPhone||!payload.plateNumber||!payload.truckMake||!payload.truckType||payload.capacityTonnes<=0||!payload.fuelType||!payload.currentLocation||!payload.preferredRoutes||payload.cargoTypes.length===0||!payload.availabilityStatus||!payload.insuranceStatus||!payload.roadworthinessStatus||!payload.driverAssigned||!payload.verificationConsent){
     showMessage("truckMessage","Please complete all required truck, owner, location, cargo, compliance and consent fields.","warning"); return;
   }
@@ -594,7 +547,8 @@ async function registerDriver(){
   try{
     const file=$("licenseUpload")?.files?.[0] || null;
     const licenseDocument=await readFileAsDataUrl(file);
-    const payload={name:value("driverName"),phone:value("driverPhone"),licenseNumber:value("license"),experienceYears:numberValue("experience"),vehicleClass:value("vehicleClass"),currentLocation:value("driverLocation"),preferredRoutes:value("driverRoute"),licenseDocument};
+    const currentLocationGeo=await resolveGeoLocation("driver");
+    const payload={name:value("driverName"),phone:value("driverPhone"),licenseNumber:value("license"),experienceYears:numberValue("experience"),vehicleClass:value("vehicleClass"),currentLocation:value("driverLocation"),currentLocationGeo,aggregationKey:currentLocationGeo.aggregationKey,preferredRoutes:value("driverRoute"),licenseDocument};
     if(!payload.name||!payload.phone||!payload.licenseNumber||!payload.currentLocation){ showMessage("driverMessage","Please enter the driver's name, phone number, licence number and current location.","warning"); return; }
     button.disabled=true;
     showMessage("driverMessage","Submitting driver registration to SureWay cloud...","success");
@@ -610,7 +564,10 @@ async function registerDriver(){
 }
 
 async function submitSMERequest(){
-  const demand={id:Date.now(),product:value("product"),quantity:numberValue("quantity"),unit:value("unit"),location:value("smeLocation"),supplier:value("supplier")||"Any verified supplier",transportRequired:value("needTransport"),deliveryDate:value("deliveryDate"),buyerNote:value("buyerNote"),status:"Aggregation Active",date:new Date().toLocaleString()};
+  let locationGeo=null,supplierLocationGeo=null;
+  try{locationGeo=await resolveGeoLocation("sme");supplierLocationGeo=await resolveGeoLocation("supplier");}
+  catch(error){showMessage("smeMessage",error.message,"warning");return;}
+  const demand={id:Date.now(),product:value("product"),quantity:numberValue("quantity"),unit:value("unit"),location:value("smeLocation"),locationGeo,aggregationKey:locationGeo.aggregationKey,supplier:value("supplier")||"Any verified supplier",supplierLocation:value("supplierLocation"),supplierLocationGeo,transportRequired:value("needTransport"),deliveryDate:value("deliveryDate"),buyerNote:value("buyerNote"),status:"Aggregation Active",date:new Date().toLocaleString()};
   if(!demand.product||demand.quantity<=0||!demand.location){ showMessage("smeMessage","Please enter the product, quantity and buyer location.","warning"); return; }
   $("submitSmeBtn").disabled=true;
   showMessage("smeMessage","Submitting SME request to SureWay cloud...","success");
@@ -638,10 +595,205 @@ function findDriverMatch(origin,destination){
 }
 function estimateFuelLitres(tonnage){ return Math.max(30,Math.round((Number(tonnage)||10)*5)); }
 
+// Shared nationwide location picker for partner, buyer, supplier, truck and driver records.
+// All options are loaded from SureWay's existing backend location endpoints.
+const SHARED_LOCATION_PICKERS = [
+  {prefix:"partner",container:"partnerLocationPicker",output:"location",required:true},
+  {prefix:"truck",container:"truckLocationPicker",output:"truckLocation",required:true},
+  {prefix:"truckBase",container:"truckBaseLocationPicker",output:"truckBaseLocation",required:false},
+  {prefix:"driver",container:"driverLocationPicker",output:"driverLocation",required:true},
+  {prefix:"sme",container:"smeLocationPicker",output:"smeLocation",required:true},
+  {prefix:"supplier",container:"supplierLocationPicker",output:"supplierLocation",required:false},
+  {prefix:"fuel",container:"fuelLocationPicker",output:"fuelLocation",required:true}
+];
+function mountSharedLocationPicker(config){
+  const host=$(config.container);
+  host.innerHTML=`
+    <div><label for="${config.prefix}State">State / FCT${config.required?" *":""}</label><select id="${config.prefix}State"><option value="">Loading Nigerian states…</option></select></div>
+    <div><label for="${config.prefix}Lga">LGA / Area Council${config.required?" *":""}</label><select id="${config.prefix}Lga" disabled><option value="">Select state first</option></select></div>
+    <div class="full"><label for="${config.prefix}Town">Town / Community${config.required?" *":""}</label><select id="${config.prefix}Town" disabled><option value="">Select LGA first</option></select></div>`;
+}
+async function loadGeoStates(prefix){
+  const body=await getLocationJson("/api/locations/states");
+  const items=locationItems(body,["states","results","locations"]);
+  const count=setLocationOptions($(prefix+"State"),items,"Select State / FCT",["name","state","stateName","state_name","displayName","label"]);
+  if(!count) throw new Error("The states endpoint returned no state records.");
+}
+async function loadGeoLgas(prefix){
+  const stateName=value(prefix+"State"), lgaSelect=$(prefix+"Lga"), townSelect=$(prefix+"Town");
+  lgaSelect.disabled=true; townSelect.disabled=true;
+  lgaSelect.innerHTML='<option value="">Loading LGAs…</option>';
+  townSelect.innerHTML='<option value="">Select LGA first</option>';
+  if(!stateName){lgaSelect.innerHTML='<option value="">Select state first</option>';syncGeoLocationText(prefix);return;}
+  const body=await getLocationJson(`/api/locations/lgas?state=${encodeURIComponent(stateName)}`);
+  const items=locationItems(body,["lgas","results","locations"]);
+  const count=setLocationOptions(lgaSelect,items,"Select LGA / Area Council",["lga","name","lgaName","lga_name","displayName","label"]);
+  if(!count) throw new Error(`No LGA records were returned for ${stateName}.`);
+  syncGeoLocationText(prefix);
+}
+async function loadGeoTowns(prefix){
+  const stateName=value(prefix+"State"), lga=value(prefix+"Lga"), townSelect=$(prefix+"Town");
+  townSelect.disabled=true; townSelect.innerHTML='<option value="">Loading towns / communities…</option>';
+  if(!stateName||!lga){townSelect.innerHTML='<option value="">Select LGA first</option>';syncGeoLocationText(prefix);return;}
+  const query=new URLSearchParams({state:stateName,lga});
+  const body=await getLocationJson(`/api/locations/lga?${query.toString()}`);
+  const items=locationItems(body,["towns","communities","settlements","locations","results"]);
+  const count=setLocationOptions(townSelect,items,"Select Town / Community",["town","community","name","townName","communityName","displayName","label"]);
+  if(!count) throw new Error(`No town/community records were returned for ${lga}, ${stateName}.`);
+  syncGeoLocationText(prefix);
+}
+function syncGeoLocationText(prefix){
+  const config=SHARED_LOCATION_PICKERS.find(x=>x.prefix===prefix);
+  if(!config) return;
+  const display=[value(prefix+"Town"),value(prefix+"Lga"),value(prefix+"State")].filter(Boolean).join(", ");
+  $(config.output).value=display;
+}
+async function resolveGeoLocation(prefix){
+  const config=SHARED_LOCATION_PICKERS.find(x=>x.prefix===prefix);
+  if(!config) throw new Error(`Unknown location picker: ${prefix}`);
+  const stateName=value(prefix+"State"), lga=value(prefix+"Lga"), town=value(prefix+"Town");
+  if(!stateName&&!lga&&!town&&!config.required) return null;
+  if(!stateName||!lga||!town) throw new Error(`Complete the ${config.output.replace(/([A-Z])/g," $1").toLowerCase()} State, LGA and Town/Community selection.`);
+  const query=new URLSearchParams({state:stateName,lga,town});
+  const body=await getLocationJson(`/api/locations/aggregation-key?${query.toString()}`);
+  const aggregationKey=body.aggregationKey||body.key||body.data?.aggregationKey||body.data?.key||null;
+  if(!aggregationKey) throw new Error(`The location service did not return an aggregation key for ${town}, ${lga}, ${stateName}.`);
+  return {state:stateName,lga,town,aggregationKey};
+}
+async function initSharedLocationPickers(){
+  for(const config of SHARED_LOCATION_PICKERS){
+    mountSharedLocationPicker(config);
+    const prefix=config.prefix;
+    $(prefix+"State").addEventListener("change",async()=>{
+      try{await loadGeoLgas(prefix);}
+      catch(error){showMessage(config.prefix==="sme"||config.prefix==="supplier"?"smeMessage":config.prefix==="partner"?"partnerMessage":config.prefix==="fuel"?"fuelMessage":config.prefix.startsWith("truck")?"truckMessage":"driverMessage",error.message,"warning");}
+    });
+    $(prefix+"Lga").addEventListener("change",async()=>{
+      try{await loadGeoTowns(prefix);}
+      catch(error){showMessage(config.prefix==="sme"||config.prefix==="supplier"?"smeMessage":config.prefix==="partner"?"partnerMessage":config.prefix==="fuel"?"fuelMessage":config.prefix.startsWith("truck")?"truckMessage":"driverMessage",error.message,"warning");}
+    });
+    $(prefix+"Town").addEventListener("change",()=>syncGeoLocationText(prefix));
+    try{await loadGeoStates(prefix);}
+    catch(error){$(prefix+"State").innerHTML='<option value="">Location list unavailable</option>';}
+  }
+}
+
+// Nationwide Nigerian location integration: backend remains the source of truth.
+function locationItems(payload, keys){
+  // The API's GET /api/locations/lga route wraps the LGA record as
+  // { success: true, location: result }. Inspect that wrapper as well
+  // as the other response shapes used by the location endpoints.
+  const candidates = [
+    payload,
+    payload?.location,
+    payload?.data,
+    payload?.data?.location,
+    payload?.result,
+    payload?.data?.result
+  ];
+  for(const candidate of candidates){
+    if(Array.isArray(candidate)) return candidate;
+    for(const key of keys){
+      if(Array.isArray(candidate?.[key])) return candidate[key];
+    }
+  }
+  return [];
+}
+function locationName(item, keys){
+  if(typeof item === "string") return item;
+  for(const key of keys){ if(item?.[key] != null && String(item[key]).trim()) return String(item[key]).trim(); }
+  return "";
+}
+function setLocationOptions(select, items, placeholder, keys){
+  const names=[...new Set(items.map(item=>locationName(item,keys)).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  select.innerHTML=`<option value="">${esc(placeholder)}</option>`+names.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join("");
+  select.disabled=names.length===0;
+  return names.length;
+}
+async function getLocationJson(path){
+  const response=await fetch(`${API_BASE_URL}${path}`,{headers:{Accept:"application/json"}});
+  const body=await response.json();
+  if(!response.ok) throw new Error(body.message||`Location service returned ${response.status}.`);
+  if(body.success===false) throw new Error(body.message||"Location service could not complete the request.");
+  return body;
+}
+async function loadCargoStates(){
+  const body=await getLocationJson("/api/locations/states");
+  const items=locationItems(body,["states","results","locations"]);
+  const keys=["name","state","stateName","state_name","displayName","label"];
+  ["originState","destinationState"].forEach(id=>{
+    const count=setLocationOptions($(id),items,"Select State / FCT",keys);
+    if(!count) throw new Error("The states endpoint returned no state records.");
+  });
+}
+async function loadCargoLgas(prefix){
+  const stateName=value(prefix+"State"), lgaSelect=$(prefix+"Lga"), townSelect=$(prefix+"Town");
+  lgaSelect.disabled=true; townSelect.disabled=true;
+  lgaSelect.innerHTML='<option value="">Loading LGAs…</option>';
+  townSelect.innerHTML='<option value="">Select LGA first</option>';
+  if(!stateName){lgaSelect.innerHTML='<option value="">Select state first</option>';updateCargoLocationText(prefix);return;}
+  const body=await getLocationJson(`/api/locations/lgas?state=${encodeURIComponent(stateName)}`);
+  const items=locationItems(body,["lgas","results","locations"]);
+  const count=setLocationOptions(lgaSelect,items,"Select LGA / Area Council",["lga","name","lgaName","lga_name","displayName","label"]);
+  if(!count) throw new Error(`No LGA records were returned for ${stateName}.`);
+  updateCargoLocationText(prefix);
+}
+async function loadCargoTowns(prefix){
+  const stateName=value(prefix+"State"), lga=value(prefix+"Lga"), townSelect=$(prefix+"Town");
+  townSelect.disabled=true; townSelect.innerHTML='<option value="">Loading towns / communities…</option>';
+  if(!stateName||!lga){townSelect.innerHTML='<option value="">Select LGA first</option>';updateCargoLocationText(prefix);return;}
+  const query=new URLSearchParams({state:stateName,lga});
+  const body=await getLocationJson(`/api/locations/lga?${query.toString()}`);
+  const items=locationItems(body,["towns","communities","settlements","locations","results"]);
+  const count=setLocationOptions(townSelect,items,"Select Town / Community",["town","community","name","townName","communityName","displayName","label"]);
+  if(!count) throw new Error(`The location service returned no town/community list for ${lga}, ${stateName}.`);
+  updateCargoLocationText(prefix);
+}
+function updateCargoLocationText(prefix){
+  const town=value(prefix+"Town"), lga=value(prefix+"Lga"), stateName=value(prefix+"State");
+  const display=[town,lga,stateName].filter(Boolean).join(", ");
+  $(prefix).value=display;
+}
+async function resolveCargoGeo(prefix){
+  const stateName=value(prefix+"State"), lga=value(prefix+"Lga"), town=value(prefix+"Town");
+  if(!stateName||!lga||!town) throw new Error(`Select the ${prefix==="origin"?"pickup":"destination"} State, LGA and Town/Community.`);
+  const query=new URLSearchParams({state:stateName,lga,town});
+  const body=await getLocationJson(`/api/locations/aggregation-key?${query.toString()}`);
+  const aggregationKey=body.aggregationKey||body.key||body.data?.aggregationKey||body.data?.key||null;
+  if(!aggregationKey) throw new Error(`The location service did not return an aggregation key for ${town}, ${lga}, ${stateName}.`);
+  return {state:stateName,lga,town,aggregationKey};
+}
+async function initCargoLocations(){
+  ["origin","destination"].forEach(prefix=>{
+    $(prefix+"State").addEventListener("change",async()=>{
+      try{await loadCargoLgas(prefix);}
+      catch(error){showMessage("cargoMessage",error.message,"warning");}
+    });
+    $(prefix+"Lga").addEventListener("change",async()=>{
+      try{await loadCargoTowns(prefix);}
+      catch(error){showMessage("cargoMessage",error.message,"warning");}
+    });
+    $(prefix+"Town").addEventListener("change",()=>updateCargoLocationText(prefix));
+  });
+  try{await loadCargoStates();}
+  catch(error){
+    ["originState","destinationState"].forEach(id=>{$(id).innerHTML='<option value="">Location list unavailable</option>';});
+    showMessage("cargoMessage",`Could not load Nigerian locations: ${error.message}`,"warning");
+  }
+}
+
 async function createCargo(autoTriggered=false,demand=null){
   const product=autoTriggered?demand.product:value("cargoProduct");
   const quantity=autoTriggered?demand.quantity:numberValue("cargoQuantity");
   const tonnage=autoTriggered?Math.max(1,Math.ceil(demand.quantity/20)):numberValue("tonnage");
+  let originGeo=null,destinationGeo=null;
+  if(!autoTriggered){
+    try{originGeo=await resolveCargoGeo("origin");destinationGeo=await resolveCargoGeo("destination");}
+    catch(error){showMessage("cargoMessage",error.message,"warning");return;}
+  }else{
+    originGeo=demand?.supplierLocationGeo||null;
+    destinationGeo=demand?.locationGeo||null;
+  }
   const origin=autoTriggered?(demand.supplier||"Verified supplier location"):value("origin");
   const destination=autoTriggered?demand.location:value("destination");
   const truckType=autoTriggered?"Trailer":value("truckRequired");
@@ -649,7 +801,7 @@ async function createCargo(autoTriggered=false,demand=null){
   const cargoId=Math.floor(100000+Math.random()*900000);
   const truckMatch=findTruckMatch(tonnage,truckType,origin,destination);
   const driverMatch=findDriverMatch(origin,destination);
-  const cargo={id:cargoId,product,quantity,tonnage,origin,destination,truckType,pickupDate:autoTriggered?demand.deliveryDate:value("cargoDate"),contact:autoTriggered?"":value("cargoContact"),truckMatch,driverMatch,status:truckMatch?"Truck Match Suggested":"Truck Match Pending",date:new Date().toLocaleString()};
+  const cargo={id:cargoId,product,quantity,tonnage,origin,destination,truckType,pickupDate:autoTriggered?demand.deliveryDate:value("cargoDate"),contact:autoTriggered?"":value("cargoContact"),originGeo:originGeo||demand?.originGeo||null,destinationGeo:destinationGeo||demand?.destinationGeo||null,aggregationKey:destinationGeo?.aggregationKey||demand?.aggregationKey||originGeo?.aggregationKey||null,truckMatch,driverMatch,status:truckMatch?"Truck Match Suggested":"Truck Match Pending",date:new Date().toLocaleString()};
   let cloudSaved=false;
   try{ await postApi("/api/cargos",cargo); cloudSaved=true; }catch(error){ console.warn("Cargo cloud save failed; stored locally.",error); }
   cargo.status=cloudSaved?(truckMatch?"Truck Match Suggested":"Truck Match Pending"):"Saved Locally — Sync Pending";
@@ -659,16 +811,18 @@ async function createCargo(autoTriggered=false,demand=null){
   if(!autoTriggered) showMessage("cargoMessage",`Cargo request #${cargoId} created. Fuel support was suggested automatically.`,"success");
 }
 async function createFuelSupport(cargo,litres){
-  const fuel={id:Date.now()+Math.floor(Math.random()*1000),cargoId:cargo.id,route:`${cargo.origin} to ${cargo.destination}`,type:"Diesel",litres,station:"AA Rano / Oando partner station",plate:cargo.truckMatch?.plate||cargo.truckMatch?.plateNumber||"Pending truck assignment",status:"Fuel Support Suggested",date:new Date().toLocaleString()};
+  const fuel={id:Date.now()+Math.floor(Math.random()*1000),cargoId:cargo.id,route:`${cargo.origin} to ${cargo.destination}`,originGeo:cargo.originGeo||null,destinationGeo:cargo.destinationGeo||null,aggregationKey:cargo.aggregationKey||null,type:"Diesel",litres,station:"AA Rano / Oando partner station",plate:cargo.truckMatch?.plate||cargo.truckMatch?.plateNumber||"Pending truck assignment",status:"Fuel Support Suggested",date:new Date().toLocaleString()};
   try{ await postApi("/api/fuel-requests",fuel); }catch(error){ console.warn("Fuel support cloud save failed; stored locally.",error); fuel.status="Saved Locally — Sync Pending"; }
   state.fuels.unshift(fuel); addActivity(`SFA/Pay4Pump suggested ${litres} litres of Diesel for Cargo #${cargo.id}.`);
 }
 async function bookFuel(){
   const litres=numberValue("fuelLitres"),type=value("fuelType"),station=value("fuelStation"),plate=value("vehiclePlate");
   if(litres<=0){ showMessage("fuelMessage","Please enter a valid fuel quantity.","warning"); return; }
+  let locationGeo;
+  try{locationGeo=await resolveGeoLocation("fuel");}catch(error){showMessage("fuelMessage",error.message,"warning");return;}
   $("bookFuelBtn").disabled=true;
   showMessage("fuelMessage","Submitting fuel booking to SureWay cloud...","success");
-  const fuel={id:Date.now(),cargoId:"Direct Booking",route:"Direct fuel booking",type,litres,station,plate:plate||"Not supplied",status:"Booked",date:new Date().toLocaleString()};
+  const fuel={id:Date.now(),cargoId:"Direct Booking",route:"Direct fuel booking",location:value("fuelLocation"),locationGeo,aggregationKey:locationGeo.aggregationKey,type,litres,station,plate:plate||"Not supplied",status:"Booked",date:new Date().toLocaleString()};
   let cloudSaved=false;
   try{ await postApi("/api/fuel-requests",fuel); cloudSaved=true; }
   catch(error){ console.warn("Fuel booking cloud save failed; stored locally.",error); fuel.status="Saved Locally — Sync Pending"; }
@@ -689,7 +843,7 @@ function renderTrucks(){
   $("truckList").innerHTML=state.trucks.length?state.trucks.map(t=>`<div class="list-item"><h3>${esc(t.owner||t.ownerName)} — ${esc(t.plate||t.plateNumber)}</h3><p>${esc(t.type||t.truckType)} • ${esc(t.capacity||t.capacityTonnes)} tons</p><p><b>Location:</b> ${esc(t.location||t.currentLocation)}</p><p><b>Routes:</b> ${esc(t.routes||t.preferredRoutes||"Not specified")}</p><span class="badge pending">${esc(t.status)}</span></div>`).join(""):'<p class="muted">No registered trucks yet.</p>';
 }
 function renderFuel(){
-  $("fuelList").innerHTML=state.fuels.length?state.fuels.map(f=>`<div class="list-item"><h3>Fuel Request ${esc(f.cargoId)}</h3><p><b>Route:</b> ${esc(f.route)}</p><p><b>Fuel:</b> ${Number(f.litres).toLocaleString()} litres of ${esc(f.type)}</p><p><b>Station:</b> ${esc(f.station)}</p><p><b>Vehicle:</b> ${esc(f.plate)}</p><span class="badge verified">${esc(f.status)}</span></div>`).join(""):'<p class="muted">No fuel support request yet.</p>';
+  $("fuelList").innerHTML=state.fuels.length?state.fuels.map(f=>`<div class="list-item"><h3>Fuel Request ${esc(f.cargoId)}</h3><p><b>Route:</b> ${esc(f.route)}</p><p><b>Fuel:</b> ${Number(f.litres).toLocaleString()} litres of ${esc(f.type)}</p><p><b>Station:</b> ${esc(f.station)}</p><p><b>Location:</b> ${esc(f.location||[f.destinationGeo?.town,f.destinationGeo?.lga,f.destinationGeo?.state].filter(Boolean).join(", ")||f.route||"Not specified")}</p><p><b>Vehicle:</b> ${esc(f.plate)}</p><span class="badge verified">${esc(f.status)}</span></div>`).join(""):'<p class="muted">No fuel support request yet.</p>';
 }
 function renderManufacturer(){
   const total=state.demands.reduce((s,d)=>s+Number(d.quantity||0),0);
@@ -774,6 +928,8 @@ $("resetBtn").addEventListener("click",()=>{if(confirm("Remove all locally saved
 
 loadState();
 render();
+initCargoLocations();
+initSharedLocationPickers();
 </script>
 </body>
 </html>
