@@ -172,7 +172,7 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
       </select></div>
       <div><label>Full Name / Company Name *</label><input id="name" /></div>
       <div><label>Phone Number *</label><input id="phone" type="tel" placeholder="+234..." /></div>
-      <div class="full"><label>Location *</label><div id="partnerLocationPicker" class="grid location-picker"></div><input id="location" readonly placeholder="Select State, LGA and Town / Community" /></div>
+      <div class="full"><label>Location *</label><div id="partnerLocationPicker" class="grid location-picker"></div></div>
       <div class="full"><button class="primary" id="savePartnerBtn">Save Partner</button></div>
     </div>
     <div id="partnerMessage" class="message"></div>
@@ -200,8 +200,8 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
         <option value="">Select fuel type</option><option>Diesel</option><option>CNG</option><option>LNG</option>
         <option>Petrol</option><option>Electric</option><option>Hybrid</option>
       </select></div>
-      <div><label>Current Truck Location *</label><div id="truckLocationPicker" class="grid location-picker"></div><input id="truckLocation" readonly placeholder="Select current State, LGA and Town / Community" /></div>
-      <div><label>Permanent Base Location</label><div id="truckBaseLocationPicker" class="grid location-picker"></div><input id="truckBaseLocation" readonly placeholder="Optional: select base location" /></div>
+      <div><label>Current Truck Location *</label><div id="truckLocationPicker" class="grid location-picker"></div></div>
+      <div><label>Permanent Base Location</label><div id="truckBaseLocationPicker" class="grid location-picker"></div></div>
       <div><label>Preferred Routes *</label><input id="truckRoutes" placeholder="Lagos-Abuja, Lagos-Kano" /></div>
       <div><label>Availability Status *</label><select id="truckAvailability">
         <option value="">Select availability</option><option>Available Now</option><option>Available Within 24 Hours</option>
@@ -253,7 +253,7 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
       <div><label>Upload Driver's Licence (JPG, PNG, WEBP or PDF, max 2 MB)</label><input id="licenseUpload" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" /></div>
       <div><label>Years of Experience</label><input id="experience" type="number" min="0" /></div>
       <div><label>Vehicle Category Allowed</label><input id="vehicleClass" placeholder="Class E" /></div>
-      <div class="full"><label>Current Location *</label><div id="driverLocationPicker" class="grid location-picker"></div><input id="driverLocation" readonly placeholder="Select State, LGA and Town / Community" /></div>
+      <div class="full"><label>Current Location *</label><div id="driverLocationPicker" class="grid location-picker"></div></div>
       <div class="full"><label>Preferred Routes</label><input id="driverRoute" /></div>
       <div class="full"><button class="primary" id="registerDriverBtn">Complete Driver Registration</button></div>
     </div>
@@ -268,9 +268,9 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
       <div><label>Product Needed *</label><input id="product" placeholder="Dangote cement, flour, fertilizer" /></div>
       <div><label>Quantity *</label><input id="quantity" type="number" min="1" /></div>
       <div><label>Unit</label><select id="unit"><option>Bags</option><option>Cartons</option><option>Tonnes</option><option>Units</option><option>Litres</option><option>Kilograms</option></select></div>
-      <div class="full"><label>Buyer Location *</label><div id="smeLocationPicker" class="grid location-picker"></div><input id="smeLocation" readonly placeholder="Select buyer State, LGA and Town / Community" /></div>
+      <div class="full"><label>Buyer Location *</label><div id="smeLocationPicker" class="grid location-picker"></div></div>
       <div><label>Preferred Supplier / Manufacturer</label><input id="supplier" /></div>
-      <div class="full"><label>Supplier / Manufacturer Location (optional)</label><div id="supplierLocationPicker" class="grid location-picker"></div><input id="supplierLocation" readonly placeholder="Optional: select supplier location" /></div>
+      <div class="full"><label>Supplier / Manufacturer Location (optional)</label><div id="supplierLocationPicker" class="grid location-picker"></div></div>
       <div><label>Transport Required?</label><select id="needTransport"><option value="yes">Yes</option><option value="no">No</option></select></div>
       <div><label>Preferred Delivery Date</label><input id="deliveryDate" type="date" /></div>
       <div><label>Special Requirement</label><input id="buyerNote" /></div>
@@ -298,8 +298,8 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
         <div><label for="destinationLga">Destination LGA / Area Council *</label><select id="destinationLga" disabled required><option value="">Select state first</option></select></div>
         <div><label for="destinationTown">Destination Town / Community *</label><input id="destinationTown" type="text" placeholder="Enter destination town / community" required autocomplete="address-level3" /></div>
       </div></div>
-      <div><label>Pickup Origin *</label><input id="origin" readonly placeholder="Selected pickup location will appear here" /></div>
-      <div><label>Destination *</label><input id="destination" readonly placeholder="Selected destination will appear here" /></div>
+      <input id="origin" type="hidden" />
+      <input id="destination" type="hidden" />
     <div class="full">
       <label for="cargoPostcode">Destination Postcode</label>
       <input id="cargoPostcode" placeholder="Enter destination postcode" />
@@ -324,7 +324,7 @@ footer{border-top:1px solid rgba(82,215,245,.15);background:#031326}
       <div><label>Fuel Type</label><select id="fuelType"><option>Diesel</option><option>Petrol</option><option>CNG</option></select></div>
       <div><label>Quantity Required</label><input id="fuelLitres" type="number" min="1" /></div>
       <div><label>Preferred Station</label><select id="fuelStation"><option>AA Rano</option><option>Oando</option><option>TotalEnergies</option><option>NNPC Retail</option><option>Bovas</option><option>Shafa</option></select></div>
-      <div class="full"><label>Refuelling Location *</label><div id="fuelLocationPicker" class="grid location-picker"></div><input id="fuelLocation" readonly placeholder="Select State, LGA and Town / Community" /></div>
+      <div class="full"><label>Refuelling Location *</label><div id="fuelLocationPicker" class="grid location-picker"></div></div>
       <div><label>Vehicle Plate Number</label><input id="vehiclePlate" /></div>
       <div class="full"><button class="primary" id="bookFuelBtn">Book Fuel</button></div>
     </div>
