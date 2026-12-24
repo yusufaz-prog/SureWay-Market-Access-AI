@@ -3,7 +3,7 @@
   "use strict";
   const API="https://sureway-market-access-api-mvp.onrender.com";
   const TK="surewayAuthToken", UK="surewayAuthUser";
-  const roles=[["sme","SME"],["buyer","Buyer"],["farmer","Farmer"],["cargo_owner","Cargo Owner"],["truck_owner","Truck Owner"],["driver","Driver"],["fuel_station","Fuel Station"],["manufacturer","Manufacturer"],["admin","Administrator"]];
+  const roles=[["sme","SME"],["buyer","Buyer"],["farmer","Farmer"],["cargo_owner","Cargo Owner"],["truck_owner","Truck Owner"],["driver","Driver"],["fuel_station","Fuel Station"],["manufacturer","Manufacturer"]];
   const esc=s=>String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const token=()=>sessionStorage.getItem(TK)||"";
   function saveSession(d){if(!d?.token)throw Error("The backend did not return a JWT token.");sessionStorage.setItem(TK,d.token);sessionStorage.setItem(UK,JSON.stringify(d.user||{}));draw();}
